@@ -1,30 +1,28 @@
 import { useEffect, useState } from "react";
-export default function MenuTime() {
-    const [date, setDate] = useState(new Date());
 
-    const dateTime = date.toLocaleDateString("EN-IN", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
-    }).replace(",", "");
+export default function DateTime() {
+    const [now, setNow] = useState(new Date());
 
     useEffect(() => {
-        const timer = setInterval(() => {
-            setDate(new Date());
-        }, 1000);
-
+        const timer = setInterval(() => setNow(new Date()), 1000);
         return () => clearInterval(timer);
     }, []);
 
-    return (
-        <>
-            <div>
-                {dateTime.replace(",", "ㅤ")}
-            </div>
-        </>
-    )
+    const datePart = now.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+    }).replace(",", "");
 
+    const timePart = now.toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+    });
+
+    return (
+        <span className="nav-datetime-text">
+            {datePart}&nbsp;&nbsp;{timePart}
+        </span>
+    );
 }

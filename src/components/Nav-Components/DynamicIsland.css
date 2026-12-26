@@ -1,155 +1,247 @@
+/* Smooth, fixed-center Dynamic Island (never shifts menu bar items) */
+
 .di {
-  width: 9.5rem;
-  background: #111;
+  position: fixed;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112px;
+  background: rgba(10, 10, 12, 0.92);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
   overflow: hidden;
-  cursor: default;
-  will-change: width, border-radius;
-  transform: translateY(1rem);
-  transition: width 0.42s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.42s cubic-bezier(0.32, 0.72, 0, 1);
-}
-.di--open {
-  width: 21rem;
-  border-radius: 1.4rem;
-  margin-top: 3.5rem;
+  z-index: 10000;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  transition:
+    width 0.42s cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 0.42s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.35s ease,
+    background 0.3s ease;
 }
 
+.di--playing {
+  width: 148px;
+}
+
+.di--open {
+  width: 332px;
+  border-radius: 26px;
+  background: rgba(12, 12, 16, 0.88);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* ── Top pill header ── */
 .di__pill {
-  height: 1.75rem;
+  width: 100%;
+  height: 20px;
+  padding: 0 9px;
+  border: none;
+  background: transparent;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  cursor: pointer;
+  color: inherit;
+}
+
+.di--open .di__pill {
+  height: 16px;
+  padding-top: 6px;
+}
+
+.di__mini-left,
+.di__mini-right {
+  display: flex;
+  align-items: center;
+  transition: opacity 0.18s ease;
+}
+
+.di--open .di__mini-left,
+.di--open .di__mini-right {
+  opacity: 0;
+}
+
+.di__mini-art {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.di__cam {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2a3448, #08090c);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.di__idle-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .di__bars {
   display: flex;
   align-items: flex-end;
   gap: 2px;
-  height: 13px;
-  margin-right: 15px;
+  height: 11px;
 }
+
 .di__bars i {
   display: block;
-  width: 3px;
-  background: #fff;
+  width: 2.5px;
+  background: #64d2ff;
   border-radius: 2px;
   animation: di-bounce 0.85s ease-in-out infinite alternate;
   font-style: normal;
 }
-.di__bars i:nth-child(1) {
-  height: 5px;
-  animation-delay: 0s;
-}
-.di__bars i:nth-child(2) {
-  height: 11px;
-  animation-delay: 0.13s;
-}
-.di__bars i:nth-child(3) {
-  height: 7px;
-  animation-delay: 0.27s;
-}
-.di__bars i:nth-child(4) {
-  height: 4px;
-  animation-delay: 0.4s;
+
+.di__bars i:nth-child(1) { height: 5px; animation-delay: 0s; }
+.di__bars i:nth-child(2) { height: 10px; animation-delay: 0.14s; }
+.di__bars i:nth-child(3) { height: 7px; animation-delay: 0.28s; }
+.di__bars i:nth-child(4) { height: 4px; animation-delay: 0.42s; }
+
+/* ── Smooth height collapse using grid rows ── */
+.di__collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.22s ease;
 }
 
-.di__body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.42s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.25s ease;
-  opacity: 0;
-}
-.di--open .di__body {
-  max-height: 10rem;
+.di--open .di__collapse {
+  grid-template-rows: 1fr;
   opacity: 1;
 }
 
-.di__inner {
-  padding: 0.1rem 0.85rem 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+.di__collapse-inner {
+  overflow: hidden;
 }
 
+.di__inner {
+  padding: 2px 15px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Track metadata ── */
 .di__top {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 11px;
+}
+
+.di__art-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform 0.16s ease;
+}
+
+.di__art-btn:hover {
+  transform: scale(1.05);
 }
 
 .di__art {
-  width: 3.1rem;
-  height: 3.1rem;
-  border-radius: 0.45rem;
-  -o-object-fit: cover;
-     object-fit: cover;
-  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
 }
 
 .di__meta {
   flex: 1;
   min-width: 0;
 }
-.di__meta .di__song {
-  font-size: 0.8rem;
-  font-weight: 650;
+
+.di__song {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   color: #fff;
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
 }
-.di__meta .di__artist {
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.5);
-  margin: 0.1rem 0 0;
+
+.di__artist {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.56);
+  margin: 2px 0 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
 }
 
 .di__remain {
-  font-size: 0.66rem;
-  color: rgba(255, 255, 255, 0.4);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
   align-self: flex-start;
-  margin-top: 0.1rem;
+  margin-top: 2px;
 }
 
+/* ── Seek bar ── */
 .di__prog {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 8px;
 }
 
 .di__t {
-  font-size: 0.63rem;
-  color: rgba(255, 255, 255, 0.4);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.48);
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  min-width: 26px;
+}
+
+.di__t:last-child {
+  text-align: right;
 }
 
 .di__track {
   position: relative;
   flex: 1;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 99px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  transition: height 0.14s ease;
 }
-.di__track .di__fill {
+
+.di__track:hover {
+  height: 6px;
+}
+
+.di__fill {
   position: absolute;
   inset: 0 auto 0 0;
   background: #fff;
-  border-radius: 99px;
+  border-radius: 999px;
   pointer-events: none;
-  transition: width 0.5s linear;
+  transition: width 0.25s linear;
 }
-.di__track .di__range {
+
+.di__range {
   position: absolute;
   inset: -8px 0;
   width: 100%;
@@ -158,57 +250,64 @@
   margin: 0;
 }
 
+/* ── Controls ── */
 .di__ctrls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 0.3rem;
+  padding: 0 10px;
 }
 
 .di__btn {
   background: none;
   border: none;
-  padding: 0;
-  color: rgba(255, 255, 255, 0.82);
+  padding: 6px;
+  color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  transition: color 0.15s ease, transform 0.12s ease;
+  transition: color 0.15s ease, transform 0.14s ease, background 0.15s ease;
 }
+
 .di__btn svg {
-  width: 1.15rem;
-  height: 1.15rem;
+  width: 17px;
+  height: 17px;
 }
+
 .di__btn:hover {
   color: #fff;
-  transform: scale(1.15);
+  background: rgba(255, 255, 255, 0.1);
+  transform: scale(1.1);
 }
+
 .di__btn:active {
   transform: scale(0.9);
 }
+
+.di__btn--active {
+  color: #64d2ff;
+}
+
 .di__btn--play {
-  width: 2.5rem;
-  height: 2.5rem;
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
+
 .di__btn--play svg {
-  width: 1rem;
-  height: 1rem;
+  width: 16px;
+  height: 16px;
 }
+
 .di__btn--play:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.26);
   transform: scale(1.06);
 }
 
 @keyframes di-bounce {
-  from {
-    transform: scaleY(0.35);
-  }
-  to {
-    transform: scaleY(1);
-  }
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
 }

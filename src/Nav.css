@@ -1,80 +1,463 @@
-nav {
-  position: relative;
-  width: 100%;
+@charset "UTF-8";
+.macos-menubar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   height: 28px;
   color: #ffffff;
-  font-family: -apple-system, BlinkMacSystemFont, "San Francisco", "SF Pro Text", system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "San Francisco", system-ui, sans-serif;
+  font-size: 13px;
+  letter-spacing: -0.01em;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  -moz-user-select: none;
-       user-select: none;
+  user-select: none;
   -webkit-user-select: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(180deg, rgba(16, 18, 24, 0.28) 0%, rgba(16, 18, 24, 0.12) 100%);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   z-index: 9999;
-  overflow: visible;
 }
-nav .nav-container {
+.macos-menubar .nav-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
   height: 100%;
-  padding-left: 12px;
-  padding-right: 12px;
-  overflow: visible;
+  padding: 0 10px;
 }
-nav .nav-container .left {
+.macos-menubar .left {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.macos-menubar .right {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+.macos-menubar .nav-menu-anchor {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.macos-menubar .nav-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.24);
+  cursor: default;
+  transition: background-color 0.14s ease;
+}
+.macos-menubar .nav-item:hover, .macos-menubar .nav-item.is-open {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+.macos-menubar .app-title {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.macos-menubar .apple-item {
+  padding: 0 10px;
+}
+.macos-menubar .apple-icon {
+  width: 14px;
+  height: 14px;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+.macos-menubar .nav-icon-item {
+  padding: 0 7px;
+}
+.macos-menubar .nav-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.24));
+  transition: opacity 0.2s ease;
+}
+.macos-menubar .nav-icon.is-muted {
+  opacity: 0.42;
+}
+.macos-menubar .nav-icon--battery {
+  width: 22px;
+  height: 18px;
+}
+.macos-menubar .nav-icon--sm {
+  width: 14px;
+  height: 14px;
+}
+.macos-menubar .nav-date {
+  padding: 0 8px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nav-datetime-text {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+/* ── Liquid Glass Dropdown Menus ── */
+.nav-dropdown {
+  position: absolute;
+  top: 29px;
+  left: 0;
+  min-width: 196px;
+  border-radius: 14px;
+  padding: 5px;
+  z-index: 10002;
+  animation: nav-pop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top left;
+}
+
+.nav-dropdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nav-dropdown-item {
+  width: 100%;
+  text-align: left;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.96);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+.nav-dropdown-item:hover {
+  background-color: rgba(10, 122, 255, 0.85);
+  color: #fff;
+}
+
+.nav-dropdown-divider {
+  height: 1px;
+  margin: 4px 8px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ── Status Popovers (Battery, Wi-Fi, Calendar) ── */
+.nav-popover {
+  position: absolute;
+  top: 29px;
+  right: 0;
+  width: 224px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  z-index: 10002;
+  color: #fff;
+  animation: nav-pop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top right;
+}
+
+.nav-popover--cal {
+  width: 244px;
+}
+
+.nav-popover-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-popover-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.nav-popover-row strong {
+  font-weight: 600;
+}
+.nav-popover-row span {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.nav-popover-sub {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.nav-battery-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.nav-battery-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #34c759;
+}
+
+.nav-switch {
+  width: 34px;
+  height: 20px;
+  border: none;
+  border-radius: 999px;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.26);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.nav-switch span {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-switch.is-on {
+  background: #0a7aff;
+}
+.nav-switch.is-on span {
+  transform: translateX(14px);
+}
+
+.nav-link-btn {
+  border: none;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.nav-link-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.nav-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-cal-head {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.56);
+  padding-bottom: 3px;
+}
+
+.nav-cal-day {
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  width: auto;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.9);
 }
-nav .nav-container .left h4 {
-  margin: 0;
-  font-size: 15px;
+.nav-cal-day.is-today {
+  background: #0a7aff;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ── Spotlight Search ── */
+.spotlight-panel {
+  position: fixed;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, 90vw);
+  border-radius: 22px;
+  padding: 10px;
+  z-index: 10003;
+  animation: nav-pop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spotlight-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.spotlight-icon {
+  width: 17px;
+  height: 17px;
+  opacity: 0.85;
+}
+
+.spotlight-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+.spotlight-input::placeholder {
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.spotlight-results {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.spotlight-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.spotlight-item strong {
   font-weight: 500;
 }
-nav .nav-container .left .app-title {
-  font-weight: 600;
-  color: #ffffff;
+.spotlight-item span {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.62);
 }
-nav .nav-container .right {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: auto;
+.spotlight-item:hover {
+  background: rgba(10, 122, 255, 0.82);
 }
-nav .nav-container .right .nav-icon-item {
-  padding: 3px 6px;
+
+.spotlight-empty {
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
 }
-nav .nav-container .right .nav-icon {
-  width: 19px;
-  height: 19px;
-  display: block;
-  -o-object-fit: contain;
-     object-fit: contain;
-}
-nav .nav-container .right .nav-date {
-  font-size: 15px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  padding: 3px 8px;
-}
-nav .nav-item {
+
+/* ── About This Mac ── */
+.about-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10004;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0;
-  padding: 3px 8px;
-  border-radius: 4px;
-  font-size: 15px;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.92);
-  cursor: default;
-  transition: background-color 0.15s ease;
+  background: rgba(0, 0, 0, 0.24);
 }
-nav .nav-item:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+
+.about-card {
+  width: 280px;
+  border-radius: 22px;
+  padding: 22px 20px 18px;
+  color: #fff;
+  animation: nav-pop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.about-inner h3 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.about-logo {
+  width: 38px;
+  height: 38px;
+  opacity: 0.95;
+}
+
+.about-sub {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 4px;
+}
+
+.about-specs {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 12px;
+}
+.about-specs div {
+  display: flex;
+  justify-content: space-between;
+}
+.about-specs span:first-child {
+  color: rgba(255, 255, 255, 0.64);
+}
+.about-specs span:last-child {
+  font-weight: 600;
+}
+
+.about-close {
+  margin-top: 6px;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 22px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.about-close:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+@keyframes nav-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
