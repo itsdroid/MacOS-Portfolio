@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import '../Nav.css';
 import DateTime from './DateTime';
 import DynamicIsland from './Nav-Components/DynamicIsland';
-import ControlCenter from './Nav-Components/ControlCenter';
+import ControlCenter from './Nav-Components/Nav';
 
 const APPS = [
     { id: 'CLI', label: 'Terminal', hint: 'Run commands' },

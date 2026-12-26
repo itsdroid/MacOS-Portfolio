@@ -1,0 +1,512 @@
+/* macOS Tahoe Liquid Glass Control Center */
+
+.cc-panel {
+  position: fixed;
+  top: 38px;
+  right: 10px;
+  width: 312px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  z-index: 10001;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: cc-pop-in 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.08);
+  transform-origin: top right;
+}
+
+@keyframes cc-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cc-panel button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ── Top 2-column grid ── */
+.cc-top-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  align-items: stretch;
+}
+
+.cc-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  justify-content: space-between;
+}
+
+.cc-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* ── Connectivity pills (Wi-Fi, Bluetooth, AirDrop) ── */
+.cc-pill {
+  position: relative;
+  border-radius: 999px;
+  height: 54px;
+  width: 100%;
+  text-align: left;
+  overflow: visible;
+  transition: transform 0.16s ease;
+}
+
+.cc-pill:hover {
+  transform: scale(1.015);
+}
+
+.cc-pill:active {
+  transform: scale(0.97);
+}
+
+.cc-pill.is-active .liquidGlass-tint--dark {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.cc-pill-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 11px 0 9px;
+}
+
+.cc-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  transition: background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cc-badge svg {
+  width: 17px;
+  height: 17px;
+}
+
+.cc-badge--on {
+  background: #ffffff;
+  color: #0a7aff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+}
+
+.cc-badge--sm {
+  width: 30px;
+  height: 30px;
+}
+
+.cc-badge--focus {
+  background: #5e5ce6;
+  color: #fff;
+}
+
+.cc-pill-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.18;
+}
+
+.cc-pill-text strong {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+.cc-pill-text small {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Now Playing card ── */
+.cc-media {
+  border-radius: 26px;
+  width: 100%;
+  flex: 1;
+  min-height: 119px;
+}
+
+.cc-media-inner {
+  height: 100%;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cc-media-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+
+.cc-art-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.cc-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cc-art-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+}
+
+.cc-media-meta {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+.cc-media-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+.cc-media-artist {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cc-media-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.cc-media-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.9);
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.cc-media-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.08);
+}
+
+.cc-media-btn:active {
+  transform: scale(0.9);
+}
+
+.cc-media-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cc-media-btn--play svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ── Small circular toggle buttons ── */
+.cc-mini-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  justify-items: center;
+}
+
+.cc-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+
+.cc-circle:hover {
+  transform: scale(1.05);
+}
+
+.cc-circle:active {
+  transform: scale(0.94);
+}
+
+.cc-circle.is-active .liquidGlass-tint--dark {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.cc-circle.is-active .cc-icon-center {
+  color: #1c1c1e;
+}
+
+.cc-icon-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.cc-icon-center svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ── Action row (Calculator, Appearance, Focus pill) ── */
+.cc-action-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.cc-focus-pill {
+  position: relative;
+  flex: 1;
+  height: 54px;
+  border-radius: 999px;
+  overflow: visible;
+  transition: transform 0.16s ease;
+}
+
+.cc-focus-pill:hover {
+  transform: scale(1.015);
+}
+
+.cc-focus-pill:active {
+  transform: scale(0.97);
+}
+
+.cc-focus-pill.is-active .liquidGlass-tint--dark {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.cc-focus-inner {
+  height: 100%;
+  padding: 0 12px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.cc-focus-inner strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+/* ── Slider capsules (Display, Sound, Keyboard Brightness) ── */
+.cc-slider-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 10px 14px 12px;
+  overflow: visible;
+}
+
+.cc-slider-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cc-slider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+.cc-slider-val {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cc-slider-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.cc-slider-icon {
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.92);
+  flex-shrink: 0;
+}
+
+.cc-slider-icon--sm {
+  width: 14px;
+  height: 14px;
+  opacity: 0.85;
+}
+
+.cc-range-wrap {
+  position: relative;
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.26);
+  display: flex;
+  align-items: center;
+}
+
+.cc-range-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  pointer-events: none;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+.cc-range {
+  position: relative;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.cc-output-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 1px 1px 1px rgba(255, 255, 255, 0.35);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.cc-output-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+  transform: scale(1.06);
+}
+
+.cc-output-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ── Edit Controls footer ── */
+.cc-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.cc-edit-btn {
+  border-radius: 999px;
+  padding: 6px 15px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: transform 0.15s ease;
+}
+
+.cc-edit-btn:hover {
+  transform: scale(1.04);
+}
+
+.cc-edit-btn:active {
+  transform: scale(0.96);
+}
+
+.cc-edit-btn.is-active .liquidGlass-tint--dark {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.cc-edit-dot {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1c1c1e;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.is-dimmed {
+  opacity: 0.45;
+}
